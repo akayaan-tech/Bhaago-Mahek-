@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ff7b2e">
+<title>MAHEK RUN — 3D Endless Runner</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game-container"></div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div id="score-box">
+    <div class="hud-label">SCORE</div>
+    <div id="score-value">0</div>
+  </div>
+  <div id="hud-right">
+    <div id="coin-box">🪙 <span id="coin-value">0</span></div>
+    <button id="pause-btn" class="icon-btn" aria-label="Pause">⏸</button>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<!-- ============ START SCREEN ============ -->
+<div id="start-screen" class="screen">
+  <div class="title-wrap">
+    <h1 class="game-title">MAHEK <span>RUN</span></h1>
+    <p class="tagline">भाग Mahek भाग! 😄</p>
+  </div>
+  <div class="best-chip">🏆 Best Score: <b id="best-score-start">0</b></div>
+  <button id="play-btn" class="big-btn">▶ PLAY</button>
+  <div class="controls-hint">
+    <span class="chip">⬅ ➡ Lane</span>
+    <span class="chip">⬆ Jump</span>
+    <span class="chip">⬇ Slide</span>
+    <span class="chip hint-sub">Swipe / Arrow Keys</span>
+  </div>
+  <div class="sound-panel">
+    <h3>🔊 Sound Settings</h3>
+    <label>🎵 Music <input type="range" id="music-vol" min="0" max="100" value="40"></label>
+    <label>🎙 Voice <input type="range" id="voice-vol" min="0" max="100" value="90"></label>
+    <label>💥 Effects <input type="range" id="sfx-vol" min="0" max="100" value="80"></label>
+  </div>
+</div>
+
+<!-- ============ PAUSE SCREEN ============ -->
+<div id="pause-screen" class="screen hidden">
+  <h2 class="screen-title">⏸ Paused</h2>
+  <button id="resume-btn" class="big-btn">▶ Resume</button>
+  <button id="restart-btn" class="big-btn secondary">↻ Restart</button>
+  <div class="sound-panel">
+    <h3>🔊 Sound Settings</h3>
+    <label>🎵 Music <input type="range" id="p-music-vol" min="0" max="100" value="40"></label>
+    <label>🎙 Voice <input type="range" id="p-voice-vol" min="0" max="100" value="90"></label>
+    <label>💥 Effects <input type="range" id="p-sfx-vol" min="0" max="100" value="80"></label>
+  </div>
+</div>
+
+<!-- ============ GAME OVER SCREEN ============ -->
+<div id="gameover-screen" class="screen hidden">
+  <h2 class="screen-title">Game Over! 😅</h2>
+  <p class="funny-line">"अरे! ई का कइलू?"</p>
+  <div id="new-best-badge" style="display:none">🎉 NEW BEST! 🎉</div>
+  <div class="final-stats">
+    <div class="stat"><span>SCORE</span><b id="final-score">0</b></div>
+    <div class="stat"><span>BEST</span><b id="final-best">0</b></div>
+    <div class="stat"><span>COINS</span><b id="final-coins">0</b></div>
+  </div>
+  <button id="again-btn" class="big-btn">↻ Play Again</button>
+  <button id="home-btn" class="big-btn secondary">🏠 Home</button>
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/player.js"></script>
+<script src="js/obstacles.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
